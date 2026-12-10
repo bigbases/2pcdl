@@ -1,0 +1,41 @@
+# Three-node Elasticsearch 7.10.1 cluster (Section 6.1, Section S2).
+# Each node runs with an explicit 2-thread CPU cap, 3 GiB memory limit, and
+# 1.5 GiB JVM heap. Data is stored under ./data outside the container layer.
+x-es: &es
+  image: docker.elastic.co/elasticsearch/elasticsearch:7.10.1@sha256:5d8f1962907ef60746a8cf61c8a7f2b8755510ee36bdee0f65417f90a38a0139  # pinned: image used for the paper runs
+  cpus: 2.0
+  mem_limit: 3g
+  memswap_limit: 3g
+  ulimits:
+    memlock: { soft: -1, hard: -1 }
+    nofile: { soft: 65536, hard: 65536 }
+  environment: &esenv
+    cluster.name: pcdl-c1c2
+    discovery.seed_hosts: es1,es2,es3
+    cluster.initial_master_nodes: es1,es2,es3
+    bootstrap.memory_lock: "true"
+    ES_JAVA_OPTS: -Xms1536m -Xmx1536m
+    xpack.security.enabled: "false"
+    xpack.ml.enabled: "false"
+    cluster.routing.allocation.disk.watermark.low: 2gb
+    cluster.routing.allocation.disk.watermark.high: 1gb
+    cluster.routing.allocation.disk.watermark.flood_stage: 512mb
+services:
+  es1:
+    <<: *es
+    container_name: pcdl-es1
+    volumes: ["./data/es1:/usr/share/elasticsearch/data"]
+    environment: { <<: *esenv, node.name: es1 }
+    ports: ["19401:9200"]
+  es2:
+    <<: *es
+    container_name: pcdl-es2
+    volumes: ["./data/es2:/usr/share/elasticsearch/data"]
+    environment: { <<: *esenv, node.name: es2 }
+    ports: ["19402:9200"]
+  es3:
+    <<: *es
+    container_name: pcdl-es3
+    volumes: ["./data/es3:/usr/share/elasticsearch/data"]
+    environment: { <<: *esenv, node.name: es3 }
+    ports: ["19403:9200"]

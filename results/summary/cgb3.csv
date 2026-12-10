@@ -1,0 +1,10 @@
+point,reps,ok,incomplete_before_sweep,pending_left_after_sweep,status_docs_mean,max_recover_ms,acked_commits,unknown_outcome,unknown_applied,marker_failures
+read:done,10,10,29,0,40.3,2189.04,238,1,0,0
+prepare:partial,10,10,39,0,42.5,2189.7,248,2,0,0
+prepare:done,10,10,48,0,60.3,2191.11,380,0,0,0
+status:committed,10,10,48,0,62.7,2188.71,396,0,0,0
+rollfwd:partial,10,10,34,0,65.0,2189.37,399,0,0,0
+rollfwd:done,10,10,41,0,66.0,2187.39,405,0,0,0
+abort:status,10,10,44,0,150.8,2194.99,1049,0,0,0
+abort:partial,10,10,31,0,169.5,2197.95,1200,1,0,0
+abort:cleaned,10,10,37,0,148.1,2189.69,1008,0,0,0

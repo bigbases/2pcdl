@@ -1,0 +1,26 @@
+# One Elasticsearch 7.10.1 node per VM (separated-node campaign). Same
+# image, CPU, memory, and heap limits as each node of the one-host
+# cluster (../docker-compose.es.yml); only the placement differs. Host
+# networking, so the node publishes its VM's internal address.
+services:
+  es:
+    image: docker.elastic.co/elasticsearch/elasticsearch:7.10.1@sha256:5d8f1962907ef60746a8cf61c8a7f2b8755510ee36bdee0f65417f90a38a0139
+    container_name: pcdl-es${IDX}
+    network_mode: host
+    cpus: 2.0
+    mem_limit: 3g
+    memswap_limit: 3g
+    ulimits:
+      memlock: { soft: -1, hard: -1 }
+      nofile: { soft: 65536, hard: 65536 }
+    volumes: ["../data/es${IDX}:/usr/share/elasticsearch/data"]
+    environment:
+      cluster.name: pcdl-c1c2
+      node.name: es${IDX}
+      network.host: ${PIP}
+      discovery.seed_hosts: ${IP1},${IP2},${IP3}
+      cluster.initial_master_nodes: es1,es2,es3
+      bootstrap.memory_lock: "true"
+      ES_JAVA_OPTS: -Xms1536m -Xmx1536m
+      xpack.security.enabled: "false"
+      xpack.ml.enabled: "false"

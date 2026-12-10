@@ -1,0 +1,38 @@
+<!-- ClickHouse node ch1 of the three-replica cluster "pcdl": one shard,
+     three replicas, embedded ClickHouse Keeper on every node. -->
+<clickhouse>
+  <listen_host>0.0.0.0</listen_host>
+  <allow_experimental_transactions>42</allow_experimental_transactions>
+  <macros>
+    <shard>01</shard>
+    <replica>ch1</replica>
+  </macros>
+  <remote_servers>
+    <pcdl>
+      <shard>
+        <internal_replication>true</internal_replication>
+        <replica><host>ch1</host><port>9000</port></replica>
+        <replica><host>ch2</host><port>9000</port></replica>
+        <replica><host>ch3</host><port>9000</port></replica>
+      </shard>
+    </pcdl>
+  </remote_servers>
+  <keeper_server>
+    <tcp_port>9181</tcp_port>
+    <server_id>1</server_id>
+    <log_storage_path>/var/lib/clickhouse/coordination/log</log_storage_path>
+    <snapshot_storage_path>/var/lib/clickhouse/coordination/snapshots</snapshot_storage_path>
+    <raft_configuration>
+      <server><id>1</id><hostname>ch1</hostname><port>9234</port></server>
+      <server><id>2</id><hostname>ch2</hostname><port>9234</port></server>
+      <server><id>3</id><hostname>ch3</hostname><port>9234</port></server>
+    </raft_configuration>
+  </keeper_server>
+  <zookeeper>
+    <node><host>ch1</host><port>9181</port></node>
+    <node><host>ch2</host><port>9181</port></node>
+    <node><host>ch3</host><port>9181</port></node>
+  </zookeeper>
+  <distributed_ddl><path>/clickhouse/task_queue/ddl</path></distributed_ddl>
+  <merge_tree><max_suspicious_broken_parts>1000000</max_suspicious_broken_parts></merge_tree>
+</clickhouse>

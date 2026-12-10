@@ -1,0 +1,15 @@
+engine,system,requests_per_unit_32
+es,pcdl,1.198
+es,pcdlnogc,4.002
+es,serial,4.015
+es,cg,4.25
+es,occ,5.202
+es,raw,2.001
+es,rawgc,1.063
+ch,pcdl,1.496
+ch,pcdlnogc,7.038
+ch,serial,7.05
+ch,raw,3.017
+ch,rawgc,1.129
+ch,rawdirect,2.008
+ch,rawdirectgc,1.068

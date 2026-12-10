@@ -1,0 +1,5 @@
+engine,engine_nodes,partitions,clients,tps,p95_ms,engine_cpu_mean_pct,engine_cpu_max_pct,lock_ms,read_ms,write_three_rounds_ms,es_write_completed,es_write_active_mean,es_write_active_max,es_write_queue_max,es_get_queue_max,es_rejected_total,es_active_shard_copies,ch_zk_wait_s,ch_insert_mean_ms,ch_insert_p95_ms,ch_select_final_mean_ms,ch_meta_parts_max,ch_data_parts_max,ch_active_merges_max
+es,6,1,32,1106.7,33.1,21.01,26.61,0.17,1.37,26.91,34398,0.36,2,0,0,0,14,,,,,,,
+es,6,8,256,2925.3,209.11,74.57,84.97,3.85,3.64,79.08,138448,2.14,6,2,3,0,28,,,,,,,
+ch,6,1,32,121.56,305.79,32.43,60.49,1.19,13.49,246.91,,,,,,,,106.26,23.47,32.0,8.04,7,6,1
+ch,6,8,256,303.48,1334.8,62.0,72.22,34.08,21.55,773.43,,,,,,,,821.32,94.17,153.0,12.65,36,12,2

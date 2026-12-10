@@ -1,0 +1,4 @@
+stage,n,physical_rows,disk_mib,scan_ms_mean,scan_ms_ci95,read_mib,compact_s,live_records
+before_gc,3,10010004,77.45,248.9,2.94,372.44,0.0,4
+after_gc_steady,3,200004,1.54,7.96,0.28,7.14,0.853,4
+after_gc_idle,3,0,0.0,1.28,0.06,0.0,0.213,0

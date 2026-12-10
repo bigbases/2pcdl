@@ -1,0 +1,5 @@
+engine,system,clients,n,tps_mean,tps_ci95,p50_ms,p95_ms,p95_ci95,p99_ms,violating_runs,mismatch_runs,aborted_mean,retries_mean,abandoned_mean,records_left,waves_per_request
+ch,pcdl,16,5,72.93,6.174,206.933,265.991,48.963,442.096,0,0,0.0,0.0,0.0,0,7.834
+ch,raw,16,5,57.281,1.381,201.829,760.702,38.136,1095.178,5,5,0.0,0.0,0.0,0,0.0
+es,pcdl,16,5,638.507,39.868,23.63,33.214,5.47,47.461,0,0,0.0,0.0,0.0,0,7.822
+es,raw,16,5,1606.32,81.364,6.76,32.368,3.525,60.668,5,5,0.0,0.0,0.0,0,0.0

@@ -1,0 +1,33 @@
+# Three-replica ClickHouse 24.8 for the ClickHouse runs: one shard, three
+# replicas (ReplicatedReplacingMergeTree), embedded Keeper on every node.
+# Each node gets 2 vCPU and 3 GB, the same as one Elasticsearch node, so the
+# two clusters use the same resources. The manager sends every request to
+# ch1 (port 18123); inserts use insert_quorum=2 and insert_quorum_parallel=1.
+x-ch: &ch
+  image: clickhouse/clickhouse-server:24.8@sha256:1ffa82edee000a42c09313bd9f1293d94c570aee74babc1b3ca9983a35fa597b  # pinned: 24.8.14.39
+  cpus: 2.0
+  mem_limit: 3g
+  memswap_limit: 3g
+  ulimits:
+    nofile: { soft: 262144, hard: 262144 }
+  environment:
+    CLICKHOUSE_SKIP_USER_SETUP: "1"
+services:
+  ch1:
+    <<: *ch
+    container_name: pcdl-ch1
+    hostname: ch1
+    ports: ["18123:8123"]
+    volumes: ["./data/ch1:/var/lib/clickhouse", "./ch3/node1.xml:/etc/clickhouse-server/config.d/cluster.xml:ro"]
+  ch2:
+    <<: *ch
+    container_name: pcdl-ch2
+    hostname: ch2
+    ports: ["18124:8123"]
+    volumes: ["./data/ch2:/var/lib/clickhouse", "./ch3/node2.xml:/etc/clickhouse-server/config.d/cluster.xml:ro"]
+  ch3:
+    <<: *ch
+    container_name: pcdl-ch3
+    hostname: ch3
+    ports: ["18125:8123"]
+    volumes: ["./data/ch3:/var/lib/clickhouse", "./ch3/node3.xml:/etc/clickhouse-server/config.d/cluster.xml:ro"]

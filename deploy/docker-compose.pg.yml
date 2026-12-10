@@ -1,0 +1,17 @@
+# Single-node PostgreSQL 16 coordinator WAL for the External WAL comparison
+# (Section 6.4, Figure 9, Table S10). Same 2-thread, 3 GiB container cap as one
+# target-engine node, with synchronous WAL flushing enabled.
+services:
+  pg:
+    image: postgres:16@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a
+    container_name: pcdl-pg
+    cpus: 2.0
+    mem_limit: 3g
+    memswap_limit: 3g
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${PG_PASSWORD:-pcdl}
+      POSTGRES_DB: pcdl
+    command: ["postgres", "-c", "fsync=on", "-c", "synchronous_commit=on", "-c", "max_connections=200"]
+    ports: ["15432:5432"]
+    volumes: ["./data/pg:/var/lib/postgresql/data"]

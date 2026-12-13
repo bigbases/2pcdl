@@ -6,7 +6,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/bigbases/2pcdl/store"
+	"2pcdl/store"
 )
 
 // tpcc is a TPC-C-derived workload: the Payment transaction (customer by

@@ -4,8 +4,8 @@ import (
 	"context"
 	"testing"
 
-	"github.com/bigbases/2pcdl/store"
-	"github.com/bigbases/2pcdl/txn"
+	"2pcdl/store"
+	"2pcdl/txn"
 )
 
 func TestRunDemo(t *testing.T) {

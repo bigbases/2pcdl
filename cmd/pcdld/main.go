@@ -27,9 +27,9 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/bigbases/2pcdl/internal/benchfx"
-	"github.com/bigbases/2pcdl/store"
-	"github.com/bigbases/2pcdl/txn"
+	"2pcdl/internal/benchfx"
+	"2pcdl/store"
+	"2pcdl/txn"
 )
 
 var errStaleRecon = errors.New("stale reconnaissance snapshot")

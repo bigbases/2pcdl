@@ -4,7 +4,7 @@ import (
 	"context"
 	"sync/atomic"
 
-	"github.com/bigbases/2pcdl/store"
+	"2pcdl/store"
 )
 
 // committer merges the engine writes of concurrent transactions. A wave is

@@ -11,8 +11,8 @@ import (
 	"net/url"
 	"strings"
 
-	"github.com/bigbases/2pcdl/internal/workload"
-	"github.com/bigbases/2pcdl/store"
+	"2pcdl/internal/workload"
+	"2pcdl/store"
 )
 
 // chTxnUnit runs one unit as a ClickHouse experimental transaction in an

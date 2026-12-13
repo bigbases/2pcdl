@@ -9,8 +9,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/bigbases/2pcdl/internal/workload"
-	"github.com/bigbases/2pcdl/store"
+	"2pcdl/internal/workload"
+	"2pcdl/store"
 )
 
 func TestRemotePartitionManagersScaleOut(t *testing.T) {

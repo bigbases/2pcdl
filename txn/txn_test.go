@@ -11,7 +11,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/bigbases/2pcdl/store"
+	"2pcdl/store"
 )
 
 var ctx = context.Background()

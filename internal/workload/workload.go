@@ -10,7 +10,7 @@ import (
 	"math/rand"
 	"strings"
 
-	"github.com/bigbases/2pcdl/store"
+	"2pcdl/store"
 )
 
 // Unit is one transaction of a workload.

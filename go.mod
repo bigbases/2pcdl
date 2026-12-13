@@ -1,4 +1,4 @@
-module github.com/bigbases/2pcdl
+module 2pcdl
 
 go 1.24
 

@@ -14,7 +14,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/bigbases/2pcdl/store"
+	"2pcdl/store"
 )
 
 // Engine is one engine under test.

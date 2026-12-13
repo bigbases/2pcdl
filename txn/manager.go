@@ -26,8 +26,8 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/bigbases/2pcdl/lock"
-	"github.com/bigbases/2pcdl/store"
+	"2pcdl/lock"
+	"2pcdl/store"
 )
 
 // Op is one document operation of a transaction: a whole-document write

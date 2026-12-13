@@ -8,7 +8,7 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/bigbases/2pcdl/store"
+	"2pcdl/store"
 )
 
 // Recover drives every unfinished transaction found in the engine to an

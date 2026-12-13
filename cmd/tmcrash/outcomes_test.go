@@ -4,7 +4,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/bigbases/2pcdl/store"
+	"2pcdl/store"
 )
 
 // The marker check must classify an unknown transaction by its markers and

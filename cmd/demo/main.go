@@ -14,8 +14,8 @@ import (
 	"fmt"
 	"log"
 
-	"github.com/bigbases/2pcdl/store"
-	"github.com/bigbases/2pcdl/txn"
+	"2pcdl/store"
+	"2pcdl/txn"
 )
 
 func main() {

@@ -10,7 +10,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/bigbases/2pcdl/store"
+	"2pcdl/store"
 )
 
 // chStoreForTest returns a CHStore with a fresh record table and the name

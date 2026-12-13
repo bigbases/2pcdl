@@ -1,10 +1,5 @@
 # 2PCDL: Multi-Document Transactions for Agent Memory on Search and Analytical Engines
 
-Authors: Jae Gyu Lee, Jeonghwan Im, Kisung Lee, and Hyuk-Yoon Kwon (corresponding author: `hyukyoon.kwon@seoultech.ac.kr`)
-Affiliations:
-- Graduate School of Data Science, Seoul National University of Science and Technology, Seoul, South Korea (J. G. Lee, J. Im, H.-Y. Kwon)
-- Division of Computer Science and Engineering, Louisiana State University, Baton Rouge, LA, United States (K. Lee)
-
 This repository contains the Go reference implementation of 2PCDL (two-phase commit using dwell locks), the baseline protocols, the synthetic and model-driven agent-memory harnesses, the cluster configurations, the raw experimental logs, and the analysis scripts for our manuscript submitted to Future Generation Computer Systems.
 
 2PCDL adds atomic, serializable multi-document transactions to unmodified search and analytical engines without operating an external coordinator database. A per-partition manager holds volatile in-memory dwell locks, records before- and after-images in a single in-engine write-ahead-log (WAL) transaction record, runs each read-write transaction in four request rounds regardless of transaction size, and merges concurrent write rounds through a timer-free group committer. Two fencing modes allow the same manager to run on Elasticsearch (conditional mode, native sequence-number compare-and-swap) and on replicated ClickHouse (versioned mode, `ReplicatedReplacingMergeTree` with per-key striped mutexes and hybrid-logical-clock versions).
@@ -171,15 +166,14 @@ All commands below run from `results/` unless noted otherwise. Each script skips
 ## 5. Citation
 
 ```bibtex
-@unpublished{lee2026pcdl,
+@unpublished{2pcdl2026,
   title  = {{2PCDL}: Multi-Document Transactions for Agent Memory on Search and Analytical Engines},
-  author = {Lee, Jae Gyu and Im, Jeonghwan and Lee, Kisung and Kwon, Hyuk-Yoon},
+  author = {Anonymous Authors},
   year   = {2026},
-  note   = {Manuscript submitted to Future Generation Computer Systems},
-  url    = {https://github.com/bigbases/2pcdl}
+  note   = {Manuscript submitted to Future Generation Computer Systems (double-blind review)}
 }
 ```
 
 ## 6. License
 
-All source code, benchmark harnesses, deployment configurations, and experimental datasets in this repository are authored by the Big Data Management and Application Lab (Seoul National University of Science and Technology) and collaborators. The open-source license will be finalized upon public release of the repository.
+All source code, benchmark harnesses, deployment configurations, and experimental datasets in this repository are provided for double-blind peer review. The open-source license will be finalized upon public release of the repository.

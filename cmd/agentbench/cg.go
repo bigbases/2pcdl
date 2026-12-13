@@ -9,8 +9,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/bigbases/2pcdl/internal/workload"
-	"github.com/bigbases/2pcdl/store"
+	"2pcdl/internal/workload"
+	"2pcdl/store"
 )
 
 // A client-coordinated transaction protocol in the style of Cherry Garcia

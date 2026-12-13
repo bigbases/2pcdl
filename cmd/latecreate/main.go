@@ -26,9 +26,9 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/bigbases/2pcdl/internal/benchfx"
-	"github.com/bigbases/2pcdl/store"
-	"github.com/bigbases/2pcdl/txn"
+	"2pcdl/internal/benchfx"
+	"2pcdl/store"
+	"2pcdl/txn"
 )
 
 // lateStore fails, with probability p, a write request that carries a

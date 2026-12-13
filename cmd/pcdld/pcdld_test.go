@@ -12,8 +12,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/bigbases/2pcdl/internal/benchfx"
-	"github.com/bigbases/2pcdl/store"
+	"2pcdl/internal/benchfx"
+	"2pcdl/store"
 )
 
 func TestTxnRevalidationAndCommit(t *testing.T) {

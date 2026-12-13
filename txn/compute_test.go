@@ -6,7 +6,7 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/bigbases/2pcdl/store"
+	"2pcdl/store"
 )
 
 // runTransfers runs workers*per concurrent read-modify-write transfers over

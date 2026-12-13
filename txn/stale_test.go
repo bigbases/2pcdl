@@ -7,7 +7,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/bigbases/2pcdl/store"
+	"2pcdl/store"
 )
 
 // stallStore delays the first fenced document write to target, modelling a

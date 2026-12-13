@@ -9,7 +9,7 @@ import (
 	"sort"
 	"sync"
 
-	"github.com/bigbases/2pcdl/store"
+	"2pcdl/store"
 )
 
 // outcomeLog records, per transaction, the change it intends (written

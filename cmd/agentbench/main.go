@@ -51,10 +51,10 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/bigbases/2pcdl/internal/benchfx"
-	"github.com/bigbases/2pcdl/internal/workload"
-	"github.com/bigbases/2pcdl/store"
-	"github.com/bigbases/2pcdl/txn"
+	"2pcdl/internal/benchfx"
+	"2pcdl/internal/workload"
+	"2pcdl/store"
+	"2pcdl/txn"
 )
 
 type result struct {

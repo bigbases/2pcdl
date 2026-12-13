@@ -1,8 +1,8 @@
 # 2PCDL: Multi-Document Transactions for Agent Memory on Search and Analytical Engines
 
-Authors: Jaekyu Lee, Jeonghwan Im, Kisung Lee, and Hyuk-Yoon Kwon (corresponding author: `hyukyoon.kwon@seoultech.ac.kr`)
+Authors: Jae Gyu Lee, Jeonghwan Im, Kisung Lee, and Hyuk-Yoon Kwon (corresponding author: `hyukyoon.kwon@seoultech.ac.kr`)
 Affiliations:
-- Graduate School of Data Science, Seoul National University of Science and Technology, Seoul, South Korea (J. Lee, J. Im, H.-Y. Kwon)
+- Graduate School of Data Science, Seoul National University of Science and Technology, Seoul, South Korea (J. G. Lee, J. Im, H.-Y. Kwon)
 - Division of Computer Science and Engineering, Louisiana State University, Baton Rouge, LA, United States (K. Lee)
 
 This repository contains the Go reference implementation of 2PCDL (two-phase commit using dwell locks), the baseline protocols, the synthetic and model-driven agent-memory harnesses, the cluster configurations, the raw experimental logs, and the analysis scripts for our manuscript submitted to Future Generation Computer Systems.
@@ -173,7 +173,7 @@ All commands below run from `results/` unless noted otherwise. Each script skips
 ```bibtex
 @unpublished{lee2026pcdl,
   title  = {{2PCDL}: Multi-Document Transactions for Agent Memory on Search and Analytical Engines},
-  author = {Lee, Jaekyu and Im, Jeonghwan and Lee, Kisung and Kwon, Hyuk-Yoon},
+  author = {Lee, Jae Gyu and Im, Jeonghwan and Lee, Kisung and Kwon, Hyuk-Yoon},
   year   = {2026},
   note   = {Manuscript submitted to Future Generation Computer Systems},
   url    = {https://github.com/bigbases/2pcdl}
